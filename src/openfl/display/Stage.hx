@@ -3638,6 +3638,8 @@ class Stage extends DisplayObjectContainer #if lime implements IModule #end
 		trace("OpenFL resize from " + stageWidth + " x " + stageHeight + " to " + windowWidth+" x " + windowHeight + ", scale: " + scale);
 		#end
 
+		__contentsScaleFactor = window.scale;
+
 		__displayMatrix.identity();
 
 		// Assuming `fullScreenSourceRect` ignores `stageScaleMode`
