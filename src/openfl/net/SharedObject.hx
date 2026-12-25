@@ -713,6 +713,9 @@ class SharedObject extends EventDispatcher
 				if (storage != null && encodedData == null)
 				{
 					encodedData = storage.getItem(localPath + delimiter + name);
+					#if debug
+					trace("HTML5 getLocal storage exists with path: " + localPath + delimiter + name);
+					#end
 				}
 				#else
 				if (localPath == null) localPath = "";
@@ -732,6 +735,9 @@ class SharedObject extends EventDispatcher
 			sharedObject.__localPath = localPath;
 			sharedObject.__name = name;
 			sharedObject.__delimiter = delimiter;
+			#if debug
+			trace("HTML5 getLocal new SharedObject with path: " + localPath + delimiter + name);
+			#end
 
 			if (encodedData != null && encodedData != "")
 			{
